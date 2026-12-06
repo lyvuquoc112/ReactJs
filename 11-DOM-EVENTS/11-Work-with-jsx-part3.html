@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>10-Props</title>
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <!--
+    Làm việc với JSX
+
+    // Phần I
+    - Xử lý DOM events
+    - Component do chúng ta định nghĩa phải viết in hoa ký tự đầu
+    - Chọn component trong 1 object
+    - Booleans, Null & Underfined không được render
+    - Kết hợp toán tử logic để render theo điều kiện
+
+    // Phần II.
+    - Props trong JSX
+    - <YourComponent
+        propName1= "String literals"
+        propName2= {expression}
+      />
+        - Props default to 'true'
+        - Spread/rest props, nếu có nhiều props thì sử dụng cách này
+        - Children prop
+        - <YourComponent> String literals </YourComponent>
+        - <YourComponent>{expression}<YourComponent>
+        - Render props
+    -->
+    <div id="root"></div>
+
+    <script type="text/babel">
+      // function Button({ title, primary }) {
+      //   // props không gán gì thì default là true
+      //   // return <button>{title}</button>;
+      // }
+
+      //type default là text
+      // function Input({ label, ...inputProps }) { // nếu có nhiều props quá thì sử dụng cách này
+      //   return (
+      //     <div>
+      //       <label>{label}</label>
+      //       <input {...inputProps} />
+      //     </div>
+      //   );
+      // }
+
+      // function Button({ children }) {
+      //   // props không gán gì thì default là true
+      //   return <button>{children}</button>;
+      // }
+
+      function List({ data, children }) {
+        return <ul>{data.map((...props) => children(...props))}</ul>;
+      }// trên 3 props thì mới dùng seprator, dưới thì nên ghi ra
+
+      function App() {
+        const title = "Hello everyone";
+        const list = ["a", "b", "c"];
+        return (
+          <div id="wrapper">
+            {/*<Button primary title={title}></Button>*/}
+
+            {/* <Input
+              label="Full name"
+              placeHolder="Enter name"
+              title="Đay la input"
+              type="radio"
+              onFocus={() => {
+                consol.log(Math.random());
+              }}
+            />*/}
+
+            {/*<Button>Hello mọi người</Button>*/}
+
+            <List data={list}>
+              {(item, index) => {
+                return <li key={index}>{item}</li>;
+              }}
+            </List>
+          </div>
+          //children cũng là một props
+        );
+      }
+
+      // index.js
+      const root = document.getElementById("root");
+      ReactDOM.createRoot(root).render(<App />);
+    </script>
+  </body>
+</html>

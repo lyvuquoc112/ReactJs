@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>10-Props</title>
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+      #root {
+        background-color: rgb(138, 138, 13);
+        margin: 10px auto;
+      }
+      html {
+        margin: 10px auto;
+        background-color: #e0e0e0;
+      }
+      .bt-action {
+        display: inline-block; /* để <a> behave như button */
+        padding: 12px 20px;
+        margin: 10px auto;
+
+        font-size: 16px;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none; /* bỏ underline của <a> */
+
+        color: #fff;
+        background-color: #007bff;
+
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+
+        transition:
+          background-color 0.2s ease,
+          transform 0.1s ease,
+          box-shadow 0.1s ease;
+      }
+      .bt-action:hover {
+        background-color: #0056b3;
+      }
+      .bt-action:active {
+        transform: translateY(2px);
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+      .container{
+        display: flex;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      // Đây là container, performance quan tâm ở container thôi
+
+      // object component
+      // const Form = {
+      //   Input() {
+      //     return <input />;
+      //   },
+      //   Checkbox() {
+      //     return <input type="Checkbox" />;
+      //   },
+      // };
+
+      // function Button({ title, href, onClick }) {
+      //   let Component = "button";
+      //   const props = {};
+      //   if (href) {
+      //     Component = "a"; // này là thẻ link
+      //     props.href = href // sau dấu bằng là giá trị
+      //   }
+      //   if(onClick){
+      //     props.onClick = onClick
+      //   }
+      //   return(
+      //     <Component {...props}>{title}</Component>
+      //   )
+      // }
+
+      function Button({ title, href, onClick }) {
+        let Component = "button";
+        const props = {};
+        if (href) {
+          Component = "a";
+          props.href = href;
+        }
+        if (onClick) {
+          props.onClick = onClick;
+        }
+        return (
+          <Component className="bt-action" {...props}>
+            {title}
+          </Component>
+        );
+      }
+
+      function App() {
+        // const type = "Checkbox";
+        // const Component = Form[type];
+        let firstAccess = false;
+        function handelOnClick() {
+          return console.log(Math.random());
+        }
+        return (
+          <div className='container'>
+            {/*<Component /> như thế này thì không vi phạm JSX*/}
+            {/* <Form[type]/> như thế này là  vi phạm JSX*/}
+            {/*<Button
+                    title="Click me!"
+                    href="https://f8.edu.vn/"
+                    onClick={() => console.log(Math.random())}
+                  />
+                  */}
+
+            {/*{firstAccess || 'Welcome back'} */}
+            <Button
+              title="Smash the button, please!"
+              href="https://f8.edu.vn/"
+              onClick={handelOnClick}
+            />
+          </div>
+        );
+      }
+
+      // index.js
+      const root = document.getElementById("root");
+      ReactDOM.createRoot(root).render(<App />);
+    </script>
+  </body>
+</html>

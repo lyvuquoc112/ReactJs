@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React-create-element</title>
+  </head>
+  <body>
+    <!--
+    1. React.createElement() -> React element, là thành phần nhỏ nhất của thư viện react
+    2. So sánh với document.createElement() -> DOM element, có thành phần nhỏ nhất là node
+    3. Thay đổi: id, className, style,...
+    4. Thêm: text, HTML
+    5. Tạo:
+        <h1 title = 'Hello' class='heading'> Hello gúy!</h1>
+    6. Tạo:
+        <ul>
+            <li> Javascript</li>
+            <li> ReactJS </li>
+        <ul/>
+    7. Tạo:
+        <div class = 'post-item'>
+            <h2 title = 'Học React tại ABC'> Học ReactJS</h2>
+            <p> Học ReactJS từ cơ bản tới nâng cao</p>
+        </div
+    -->
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+
+    <script>
+      // DOM
+      /*  const h1DOM = document.createElement("h1");
+          h1DOM.title = "Hello";
+          h1DOM.className = "heading";
+          h1DOM.innerText = "Hello guys!";
+
+          document.body.appendChild(h1DOM);
+
+          //React -> có thêm React-DOM thì mới render được
+
+          // React.createElements(type, props, children, n)
+          // children cũng là một props
+          const h1React = React.createElement(
+            "h1",
+            {
+              // với react thì atribute sẽ gôm lại thành object
+              title: "Hello",
+              className: "heading",
+            },
+            "Hello guys!",
+          ); // với react thì nằm ở giữa tag có thể là text hoặc bất cứ thứ gì, nên ghi nó ở vị trí thứ ba
+          // của createElement
+          console.dir(h1DOM); // để nhận dạng đói tượng
+          console.log(h1React);
+        */
+      /*
+          //DOM
+          const ulDOM = document.createElement("ul");
+          const liDOM1 = document.createElement("li");
+          const liDOM2 = document.createElement("li");
+
+          liDOM1.innerText = "JavaScript";
+          liDOM2.innerText = "ReactJS";
+
+          ulDOM.appendChild(liDOM1);
+          ulDOM.appendChild(liDOM2);
+
+          document.body.appendChild(ulDOM);
+
+          //React
+          const ulReact = React.createElement(
+            "ul",
+            null,
+            React.createElement("li", null, "JavaScirpt"),
+            React.createElement("li", null, "ReactJS"),
+          );
+          console.log(ulReact)
+      */
+
+      //DOM
+      const ulDOM = document.createElement("ul");
+      ulDOM.id = "ul-id-01";
+      ulDOM.style = "color: red; font-size:30px";
+
+      const liDOM1 = document.createElement("li");
+      liDOM1.innerText = "JavaScript";
+      liDOM1.id = "li-id-01";
+      liDOM1.style = "color: blue; font-size:15px";
+
+      const liDOM2 = document.createElement("li");
+      liDOM2.innerText = "ReactJS";
+
+      ulDOM.appendChild(liDOM1);
+      ulDOM.appendChild(liDOM2);
+
+      document.body.appendChild(ulDOM);
+
+      //React
+      const ulReact = React.createElement(
+        "ul",
+        {
+          id: "ul-id-01",
+          style: "color: red; font-size:30px",
+        },
+        React.createElement(
+          "li",
+          {
+            id: "li-id-01",
+            style: "color: blue; font-size:15px",
+          },
+          "JavaScirpt",
+        ),
+        React.createElement("li", null, "ReactJS"),
+      );
+      console.log(ulReact);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>10-Props</title>
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <!--
+    Làm việc với JSX
+
+    // Phần I
+    - Xử lý DOM events
+    - Component do chúng ta định nghĩa phải viết in hoa ký tự đầu
+    - Chọn component trong 1 object
+    - Booleans, Null & Underfined không được render
+    - Kết hợp toán tử logic để render theo điều kiện
+
+    // Phần II.
+    - Props trong JSX
+    - <YourComponent
+        propName1= "String literals"
+        propName2= {expression}
+      />
+        - Props default to 'true'
+        - Spread/rest props
+        - Children prop
+        - <YourComponent> String literals </YourComponent>
+        - <YourComponent>{expression}<YourComponent>
+        - Render props
+    -->
+    <div id="root"></div>
+
+    <script type="text/babel">
+      function App() {
+        return (
+          <div id="wrapper">
+            <button
+              onClick={() => 
+                console.log(
+                  Math.floor(
+                    Math.random() * 100)
+                  )
+                }>
+              Click me
+            </button>
+          </div>
+        );
+      }
+
+      // index.js
+      const root = document.getElementById("root");
+      ReactDOM.createRoot(root).render(<App />);
+    </script>
+  </body>
+</html>

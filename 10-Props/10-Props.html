@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>10-Props</title>
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!--Props
+    -React elements
+        - Sử dụng props giống như với attribute của thẻ HTML
+        - 2 props class, for -> className, htmlFor
+        - Phải tuân theo quy ước có sẵn
+    - React components
+        - Sử dụng props giống như đối số cho Component
+        - Tự do đặt tên props
+            - Đặt theo camelCase
+            - *Có thể bao gồn dấu gạch ngana
+    - Chú ý:
+        - Prop 'key' là prop đặc biệt, react elements hoac react components trong array moi can
+        - Props cơ bản là đối số của component
+            => Props có thể là bất cứ kiểu dữ liệu gì
+        - Sử dụng destructing
+    -->
+    <script type="text/babel">
+      function PostItem({ src, name, des, publicDate }) {
+        return (
+          <>
+            <div className="post-item">
+              <label htmlFor="input-email">Email</label>
+              <input id="input-email"/>
+              <img src={src} alt={name} />
+              <h2 className="post-tile"> {name}</h2>
+              <p className="post-desc">{des}</p>
+              <p className="post-public">{publicDate}</p>
+            </div>
+          </>
+        );
+      }
+      // App.js
+      function App() {
+        return (
+          <>
+            <PostItem
+              src="./OIP.jpg"
+              name="coffe"
+              des="abc"
+              publicDate="1 day ago"
+            />
+            <PostItem
+              src="./OIP.jpg"
+              name="coffe"
+              des="abcdef"
+              publicDate="1 day ago"
+            />
+            <PostItem
+              src="./OIP.jpg"
+              name="coffe"
+              des="abcdefhgf"
+              publicDate="1 day ago"
+            />
+          </>
+        );
+      }
+
+      // index.js
+      const root = document.getElementById("root");
+      ReactDOM.createRoot(root).render(<App />);
+    </script>
+  </body>
+</html>

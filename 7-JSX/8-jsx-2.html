@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>7-JSX</title>
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <!--
+    JSX -> Javascript XML
+    -- Tại sao khi code thuần dùng map phải dùng join(), còn react thì không cần
+    -- Gặp lỗi khi render từ mảng (prop 'key'), thiếu key thì có thể lấy index hoặc ID riêng (ưu tiên), trùng key
+    -- Không render được 2 elements cùng lúc
+
+    -->
+    <div id="root"></div>
+    <script type="text/babel">
+      const courses = [
+        {
+          name: "HTML, CSS",
+          id: "id-01",
+        },
+        {
+          name: "ReactJS",
+          id: "id-02",
+        },
+        {
+          name: "Doc",
+          id: "id-03",
+        },
+      ];
+      const ulReact = (
+        <>
+          <ol type="I">
+            {courses.map((course) => {
+              return <li key={course.id}>{course.name}</li>;
+            })}
+          </ol>
+        </>
+      );
+      console.log(ulReact)
+      const root = document.getElementById("root");
+      ReactDOM.createRoot(root).render(ulReact);
+    </script>
+  </body>
+</html>

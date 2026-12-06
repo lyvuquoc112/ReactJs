@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>10-Components</title>
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <!--
+    Hooks
+    1.React element types: string, function/class
+      - wrapper
+        - header -> Header components
+        - content -> Content components
+        - footer -> Footer components
+    2. Biểu diễn đơn giản với jsx
+    -->
+    <div id="root"></div>
+    <script type="text/babel">
+      function Header() {
+        return (
+          <>
+            <div className="header">Header</div>
+          </>
+        );
+      }
+
+      function Content() {
+        return (
+          <>
+            <div className="content">Content</div>
+          </>
+        );
+      }
+
+      function Footer() {
+        return (
+          <>
+            <div className="footer">Footer</div>
+          </>
+        );
+      }
+      class Content1 extends React.Component {
+        render() {
+          return (
+            <>
+              <div className="content">Content</div>
+            </>
+          );
+        }
+      }
+
+      const app = (
+        <div className="wrapper">
+          <Header />
+          <Content1 />
+          <Footer />
+        </div>
+      );
+      const root = document.getElementById("root");
+      ReactDOM.createRoot(root).render(app);
+    </script>
+  </body>
+</html>

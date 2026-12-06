@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>7-JSX</title>
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <!--
+    JSX -> Javascript XML
+    1. Luôn dùng React.createElement()? vấn đề?
+    2. JSX? Live demo: https://bit.ly/2VOIMN7
+    3. JSX không phải là HTML, Cần có JS, Babl để dùng JSX
+    4. JSX và React-DOM
+    -->
+    <div id="root"></div>
+    <script type="text/babel">
+      // 6. Tạo:
+      //     <ul>
+      //         <li> Javascript</li>
+      //         <li> ReactJS </li>
+      //     <ul/>
+      //   const ulReact = React.createElement(
+      //     "ul",
+      //     null,
+      //     React.createElement(
+      //       "li",
+      //       {
+      //         style: { color: "red", fontSize: "30px" },
+      //       },
+      //       "JavaScript",
+      //     ),
+      //     React.createElement("li", null, "ReactJS"),
+      //   );
+      const courses = [
+        {
+            name: 'HTML, CSS',
+            id: 'id-01'
+        },
+        {
+            name: 'ReactJS',
+            id: 'id-02'
+        },
+        {
+            name: 'Doc',
+            id: 'id-03'
+        },
+      ]
+      const ulReact = (
+        <>
+          <ol type = 'I'>
+            <li>{courses[0].name} and {courses[0].id}</li>
+            <li>{courses[1].name} and {courses[1].id}</li>
+            <li>{courses[2].name} and {courses[2].id}</li>
+          </ol>
+        </>
+      );
+      const root = document.getElementById("root");
+      ReactDOM.createRoot(root).render(ulReact);
+    </script>
+  </body>
+</html>

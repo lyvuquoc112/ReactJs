@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>10-Components</title>
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <!--
+    Hooks
+    1.React element types: string, function/class
+      - wrapper
+        - header -> Header components
+        - content -> Content components
+        - footer -> Footer components
+    2. Biểu diễn đơn giản với jsx
+    -->
+    <div id="root"></div>
+    <script type="text/babel">
+      function PostItem({ src, name, desc, publicDate }) {
+        return (
+          <>
+            <img src={src} alt={name} />
+            <h2 className="post-tile"> {name}</h2>
+            <p className="post-desc">{desc}</p>
+            <p className="post-public">{publicDate}</p>
+          </>
+        );
+      }
+
+      const app = (
+        <div className="posts-list">
+          <PostItem
+            src="./OIP.jpg"
+            name="coffe"
+            des="abc"
+            publicDate="1 day ago"
+          />
+           <PostItem
+            src="./OIP.jpg"
+            name="coffe"
+            des="abc"
+            publicDate="2 day ago"
+          />
+           <PostItem
+            src="./OIP.jpg"
+            name="coffe"
+            des="abc"
+            publicDate="3 day ago"
+          />
+           <PostItem
+            src="./OIP.jpg"
+            name="coffe"
+            des="abc"
+            publicDate="4 day ago"
+          />
+        </div>
+      );
+      const root = document.getElementById("root");
+      ReactDOM.createRoot(root).render(app);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React-DOM</title>
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+  </head>
+  <body>
+    <!--
+    1. Tại sao phải sử dụng React-DOM, là cầu nối giữa react và dom
+    giúp render react
+    2. Tại sao lại tách React-DOM ra?
+
+    3. Render UI 
+    -->
+    <div id="root"></div>
+    <script>
+      /*
+      //  7. Tạo:
+      // React
+      const divReact = React.createElement(
+        "div",
+        {
+          className: "post-item",
+        },
+        React.createElement(
+          "h2",
+          {
+            title: "Học React tại ABC",
+          },
+          "Học ReactJS",
+        ),
+        React.createElement(
+            "p", 
+            null, 
+            "Học ReactJS từ cơ bản tới nâng cao"),
+      );
+      console.log(divReact);
+
+      // Get root elements
+      const root = document.getElementById('root')
+      // React-DOM -> render UI
+      ReactDOM.createRoot(root).render(divReact)
+      // lấy divReact render tại vị trí của root
+      */
+
+      //    5. Tạo:
+      //     <h1 title = 'Hello' class='heading'> Hello gúy!</h1>
+
+      //   const h1React = React.createElement(
+      //     "h1",
+      //     {
+      //       title: "Hello",
+      //       className: "heading",
+      //     },
+      //     "Hello guys",
+      //   );
+      //   const root = document.getElementById("root");
+      //   ReactDOM.createRoot(root).render(h1React);
+
+      // 6. Tạo:
+      //     <ul>
+      //         <li> Javascript</li>
+      //         <li> ReactJS </li>
+      //     <ul/>
+      const ulReact = React.createElement(
+        "ul",
+        null,
+        React.createElement(
+          "li",
+          {
+            style: {color: 'red', fontSize: '30px'},
+          },
+          "JavaScript",
+        ),
+        React.createElement("li", null, "ReactJS"),
+      );
+      const root = document.getElementById("root");
+      ReactDOM.createRoot(root).render(ulReact);
+    </script>
+  </body>
+</html>
